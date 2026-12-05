@@ -1,0 +1,741 @@
+/* ==========================================================================
+   PROOFR DESIGN SYSTEM
+   Fixed visual theme — identical in Light, Dark and System modes.
+   ========================================================================== */
+
+
+/* 1. DESIGN TOKENS */
+
+:root {
+    color-scheme: light;
+
+    --proofr-bg: #f3f5f2;
+    --proofr-surface: #ffffff;
+    --proofr-text: #172b3a;
+    --proofr-primary: #5277B9;
+    --proofr-on-primary: #ffffff;
+
+    --proofr-border: #dce2e8;
+    --proofr-muted: #64748b;
+    --proofr-subtle: #f5f7fa;
+    --proofr-primary-soft: #eaf1fa;
+
+    --proofr-nav-active-bg: #e8effb;
+    --proofr-nav-active-text: #294d80;
+    --proofr-nav-hover-bg: #f0f4fa;
+
+    --proofr-input-bg: #ffffff;
+    --proofr-input-text: #243448;
+    --proofr-input-placeholder: #718096;
+
+    --proofr-alert-bg: #eaf1fa;
+    --proofr-alert-text: #29476d;
+    --proofr-alert-border: #c8d8ef;
+
+    --proofr-radius-sm: 10px;
+    --proofr-radius: 16px;
+    --proofr-radius-lg: 22px;
+
+    --proofr-shadow: 0 5px 18px rgba(23, 43, 58, 0.07);
+    --proofr-shadow-hover: 0 12px 28px rgba(23, 43, 58, 0.12);
+
+    --proofr-transition: 160ms ease;
+}
+
+
+/* 2. APP CANVAS AND LAYOUT */
+
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background: var(--proofr-bg) !important;
+    color: var(--proofr-text) !important;
+}
+
+[data-testid="stMain"] .block-container {
+    width: 100%;
+    max-width: 1480px;
+    padding: 1.6rem clamp(1rem, 3vw, 2.6rem) 3.5rem;
+}
+
+
+/* 3. HEADER AND NAVIGATION CONTROLS */
+
+[data-testid="stHeader"],
+[data-testid="stToolbar"] {
+    background: var(--proofr-bg) !important;
+    color: var(--proofr-text) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+[data-testid="stHeader"] button,
+[data-testid="stToolbar"] button,
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarExpandButton"] {
+    color: var(--proofr-text) !important;
+    background: transparent !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stHeader"] button svg,
+[data-testid="stToolbar"] button svg,
+[data-testid="stSidebarCollapseButton"] svg,
+[data-testid="stSidebarExpandButton"] svg {
+    color: var(--proofr-text) !important;
+    stroke: currentColor !important;
+    fill: currentColor !important;
+    opacity: 1 !important;
+}
+
+
+/* 4. TYPOGRAPHY */
+
+[data-testid="stMain"] h1,
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3,
+[data-testid="stMain"] h4,
+[data-testid="stMain"] p,
+[data-testid="stMain"] label,
+[data-testid="stMain"] li,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"],
+[data-testid="stMain"] [data-testid="stWidgetLabel"] {
+    color: var(--proofr-text);
+}
+
+[data-testid="stMain"] [data-testid="stCaptionContainer"],
+[data-testid="stMain"] small,
+[data-testid="stMain"] .stCaption {
+    color: var(--proofr-muted) !important;
+}
+
+[data-testid="stMain"] h1 {
+    letter-spacing: -0.035em;
+    font-weight: 760;
+}
+
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3 {
+    letter-spacing: -0.02em;
+}
+
+
+/* 5. SIDEBAR */
+
+[data-testid="stSidebar"],
+[data-testid="stSidebarContent"],
+[data-testid="stSidebarHeader"],
+[data-testid="stSidebarNav"] {
+    background: var(--proofr-surface) !important;
+    color: var(--proofr-text) !important;
+}
+
+[data-testid="stSidebar"] {
+    border-right: 1px solid var(--proofr-border);
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    background: var(--proofr-surface) !important;
+}
+
+[data-testid="stSidebarHeader"] *,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h1,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span {
+    color: var(--proofr-text) !important;
+}
+
+[data-testid="stSidebarHeader"],
+[data-testid="stSidebarNav"] {
+    box-shadow: none !important;
+}
+
+/* Sidebar navigation links */
+
+[data-testid="stSidebar"] a,
+[data-testid="stSidebar"] button {
+    color: var(--proofr-text) !important;
+    border-radius: 10px !important;
+}
+
+/* Hovered navigation item */
+
+[data-testid="stSidebar"] a:hover,
+[data-testid="stSidebar"] button:hover {
+    background: var(--proofr-nav-hover-bg) !important;
+    color: var(--proofr-nav-active-text) !important;
+}
+
+[data-testid="stSidebar"] a:hover *,
+[data-testid="stSidebar"] button:hover * {
+    color: var(--proofr-nav-active-text) !important;
+}
+
+/* Selected navigation item */
+
+[data-testid="stSidebar"] a[aria-current="page"],
+[data-testid="stSidebar"] [aria-selected="true"],
+[data-testid="stSidebar"] button[aria-pressed="true"],
+[data-testid="stSidebar"] button[kind="primary"],
+[data-testid="stSidebar"] [data-testid="stSidebarNavLink"][aria-current="page"] {
+    background: var(--proofr-nav-active-bg) !important;
+    color: var(--proofr-nav-active-text) !important;
+    border-radius: 10px !important;
+    font-weight: 750 !important;
+}
+
+[data-testid="stSidebar"] a[aria-current="page"] *,
+[data-testid="stSidebar"] [aria-selected="true"] *,
+[data-testid="stSidebar"] button[aria-pressed="true"] * {
+    color: var(--proofr-nav-active-text) !important;
+    fill: currentColor !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stMetric"] {
+    background: var(--proofr-subtle) !important;
+}
+
+
+/* 6. HERO SECTION */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            circle at 88% 12%,
+            rgba(114, 214, 192, .22),
+            transparent 29%
+        ),
+        linear-gradient(
+            118deg,
+            #142936 0%,
+            #1d4549 58%,
+            #28645d 100%
+        );
+
+    color: #f7fbf8 !important;
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: var(--proofr-radius-lg);
+
+    padding: clamp(24px, 4vw, 42px);
+    margin: 0 0 26px;
+
+    box-shadow: 0 14px 36px rgba(15, 38, 43, .16);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 240px;
+    height: 240px;
+
+    right: -90px;
+    bottom: -150px;
+
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 24px rgba(255,255,255,.025),
+        0 0 0 48px rgba(255,255,255,.02);
+}
+
+.hero h1 {
+    max-width: 780px;
+    color: #ffffff !important;
+
+    font-size: clamp(1.8rem, 3.4vw, 2.65rem);
+    line-height: 1.12;
+    letter-spacing: -.04em;
+
+    margin: 0 0 13px;
+}
+
+.hero p {
+    max-width: 720px;
+    color: #dcebe6 !important;
+
+    font-size: 1rem;
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+.eyebrow {
+    color: #9de4d2 !important;
+
+    text-transform: uppercase;
+    letter-spacing: .14em;
+
+    font-size: .7rem;
+    font-weight: 800;
+
+    margin-bottom: 13px;
+}
+
+
+/* 7. SECTION LABELS */
+
+.section-kicker {
+    color: var(--proofr-primary) !important;
+
+    text-transform: uppercase;
+    letter-spacing: .13em;
+
+    font-size: .7rem;
+    font-weight: 850;
+
+    margin-bottom: 6px;
+}
+
+
+/* 8. CARDS AND PANELS */
+
+.panel,
+.founder-card {
+    background: var(--proofr-surface) !important;
+    color: var(--proofr-text) !important;
+
+    border: 1px solid var(--proofr-border);
+    border-radius: var(--proofr-radius);
+
+    padding: 19px 21px;
+    margin: 9px 0;
+
+    box-shadow: var(--proofr-shadow);
+
+    transition:
+        border-color var(--proofr-transition),
+        box-shadow var(--proofr-transition),
+        transform var(--proofr-transition);
+}
+
+.founder-card:hover {
+    border-color: #9bb5dc;
+    box-shadow: var(--proofr-shadow-hover);
+    transform: translateY(-2px);
+}
+
+.panel h1,
+.panel h2,
+.panel h3,
+.panel p,
+.founder-card h1,
+.founder-card h2,
+.founder-card h3,
+.founder-card p {
+    color: var(--proofr-text) !important;
+}
+
+
+/* 9. PILLS, TAGS AND SUPPORTING TEXT */
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+
+    border-radius: 999px;
+    padding: 5px 10px;
+
+    font-size: .72rem;
+    font-weight: 750;
+
+    background: var(--proofr-primary-soft);
+    color: var(--proofr-nav-active-text) !important;
+
+    border: 1px solid #d4e1f4;
+    margin: 2px 5px 2px 0;
+}
+
+.muted {
+    color: var(--proofr-muted) !important;
+    font-size: .86rem;
+}
+
+.big-number {
+    color: var(--proofr-text) !important;
+
+    font-size: 1.7rem;
+    font-weight: 820;
+    letter-spacing: -.035em;
+}
+
+
+/* 10. METRICS */
+
+div[data-testid="stMetric"] {
+    background: var(--proofr-surface) !important;
+    color: var(--proofr-text) !important;
+
+    border: 1px solid var(--proofr-border);
+    border-radius: 15px;
+
+    padding: 14px 16px;
+
+    box-shadow: var(--proofr-shadow);
+
+    transition:
+        border-color var(--proofr-transition),
+        transform var(--proofr-transition);
+}
+
+div[data-testid="stMetric"]:hover {
+    border-color: #a9bfdf;
+    transform: translateY(-1px);
+}
+
+div[data-testid="stMetric"] label,
+div[data-testid="stMetric"] [data-testid="stMetricLabel"] {
+    color: var(--proofr-muted) !important;
+}
+
+div[data-testid="stMetric"] [data-testid="stMetricValue"],
+div[data-testid="stMetric"] [data-testid="stMetricDelta"] {
+    color: var(--proofr-text) !important;
+}
+
+
+/* 11. BUTTONS */
+
+.stButton > button,
+.stDownloadButton > button,
+[data-testid="stFormSubmitButton"] > button {
+    min-height: 2.55rem;
+
+    border-radius: var(--proofr-radius-sm);
+    border: 1px solid var(--proofr-border) !important;
+
+    color: var(--proofr-text) !important;
+    background: var(--proofr-surface) !important;
+
+    font-weight: 650;
+
+    transition:
+        background var(--proofr-transition),
+        border-color var(--proofr-transition),
+        box-shadow var(--proofr-transition),
+        transform var(--proofr-transition);
+}
+
+.stButton > button *,
+.stDownloadButton > button *,
+[data-testid="stFormSubmitButton"] > button * {
+    color: inherit !important;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover,
+[data-testid="stFormSubmitButton"] > button:hover {
+    border-color: var(--proofr-primary) !important;
+    color: var(--proofr-nav-active-text) !important;
+
+    box-shadow: 0 4px 12px rgba(82, 119, 185, .14);
+    transform: translateY(-1px);
+}
+
+/* Primary buttons */
+
+.stButton > button[kind="primary"],
+.stButton > button[data-testid="baseButton-primary"],
+[data-testid="stFormSubmitButton"] > button[kind="primary"] {
+    background: var(--proofr-primary) !important;
+    border-color: var(--proofr-primary) !important;
+    color: var(--proofr-on-primary) !important;
+
+    font-weight: 760;
+}
+
+.stButton > button[kind="primary"] *,
+.stButton > button[data-testid="baseButton-primary"] *,
+[data-testid="stFormSubmitButton"] > button[kind="primary"] * {
+    color: var(--proofr-on-primary) !important;
+}
+
+.stButton > button[kind="primary"]:hover,
+.stButton > button[data-testid="baseButton-primary"]:hover {
+    filter: brightness(1.06);
+}
+
+/* 12. INPUTS, SELECT BOXES AND MULTISELECT */
+
+/* Text input, textarea, number input and select control surfaces */
+.stTextInput [data-baseweb="base-input"],
+.stTextInput [data-baseweb="input"],
+.stTextArea [data-baseweb="textarea"],
+.stNumberInput [data-baseweb="input"],
+[data-baseweb="select"] > div {
+    background: #ffffff !important;
+    border: 1px solid #dce2e8 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Remove the inner black edge from editable fields */
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input,
+[data-baseweb="select"] input {
+    background: transparent !important;
+    color: #243448 !important;
+    -webkit-text-fill-color: #243448 !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    caret-color: #5277B9 !important;
+}
+
+/* Prevent nested elements from drawing dark surfaces or borders */
+.stTextInput [data-baseweb="base-input"] *,
+.stTextArea [data-baseweb="textarea"] *,
+.stNumberInput [data-baseweb="input"] * {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Placeholders */
+.stTextInput input::placeholder,
+.stTextArea textarea::placeholder,
+.stNumberInput input::placeholder,
+[data-baseweb="select"] input::placeholder {
+    color: #718096 !important;
+    -webkit-text-fill-color: #718096 !important;
+    opacity: 1 !important;
+}
+
+/* Browser autofill */
+.stTextInput input:-webkit-autofill,
+.stTextArea textarea:-webkit-autofill,
+.stNumberInput input:-webkit-autofill {
+    -webkit-text-fill-color: #243448 !important;
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+}
+
+/* Multiselect selected tags */
+[data-baseweb="tag"] {
+    background: #eaf1fa !important;
+    color: #294d80 !important;
+    border: 1px solid #d5e1f2 !important;
+    border-radius: 7px !important;
+}
+
+[data-baseweb="tag"] *,
+[data-baseweb="tag"] span {
+    color: #294d80 !important;
+    -webkit-text-fill-color: #294d80 !important;
+}
+
+/* Multiselect tag remove icon */
+[data-baseweb="tag"] svg {
+    fill: #5277B9 !important;
+    color: #5277B9 !important;
+}
+
+
+/* 13. DROPDOWNS AND POPOVERS */
+
+/* Dropdown surface — including Streamlit's portalled menus */
+[data-baseweb="popover"],
+[data-baseweb="menu"],
+[data-baseweb="list"],
+[data-baseweb="popover"] ul,
+[data-baseweb="menu"] ul,
+ul[role="listbox"] {
+    background: #ffffff !important;
+    color: #243448 !important;
+    border: 1px solid #dce2e8 !important;
+    box-shadow: 0 8px 24px rgba(23, 43, 58, 0.12) !important;
+}
+
+/* Every dropdown option */
+[data-baseweb="menu"] li,
+[data-baseweb="popover"] li,
+[role="option"] {
+    background: #ffffff !important;
+    color: #243448 !important;
+}
+
+/* Option text and nested elements */
+[data-baseweb="menu"] li *,
+[data-baseweb="popover"] li *,
+[role="option"] * {
+    color: #243448 !important;
+    -webkit-text-fill-color: #243448 !important;
+}
+
+/* Hover and selected option */
+[data-baseweb="menu"] li:hover,
+[data-baseweb="popover"] li:hover,
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {
+    background: #e8effb !important;
+    color: #294d80 !important;
+}
+
+/* Focus state for input and select controls */
+.stTextInput [data-baseweb="base-input"]:focus-within,
+.stTextArea [data-baseweb="textarea"]:focus-within,
+.stNumberInput [data-baseweb="input"]:focus-within,
+[data-baseweb="select"] > div:focus-within {
+    border-color: #5277B9 !important;
+    box-shadow: 0 0 0 2px rgba(82, 119, 185, 0.16) !important;
+}
+
+/* 14. ALERTS AND STATUS MESSAGES */
+
+[data-testid="stAlert"],
+[data-testid="stAlert"] > div {
+    background: var(--proofr-alert-bg) !important;
+    color: var(--proofr-alert-text) !important;
+    border: 1px solid var(--proofr-alert-border) !important;
+    border-radius: 12px !important;
+}
+
+[data-testid="stAlert"] *,
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] svg {
+    color: var(--proofr-alert-text) !important;
+    fill: currentColor;
+}
+
+[data-testid="stNotification"],
+[data-testid="stStatusWidget"] {
+    color: var(--proofr-text) !important;
+}
+
+
+/* 15. FORMS, EXPANDERS, TABS AND TABLES */
+
+div[data-testid="stForm"] {
+    background: var(--proofr-surface) !important;
+    color: var(--proofr-text) !important;
+
+    border: 1px solid var(--proofr-border);
+    border-radius: var(--proofr-radius);
+
+    padding: 17px;
+}
+
+[data-testid="stExpander"] {
+    border: 1px solid var(--proofr-border) !important;
+    border-radius: 13px;
+    background: var(--proofr-surface) !important;
+    color: var(--proofr-text) !important;
+}
+
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary * {
+    color: var(--proofr-text) !important;
+}
+
+[data-testid="stTabs"] button {
+    color: var(--proofr-muted) !important;
+}
+
+[data-testid="stTabs"] button[aria-selected="true"] {
+    color: var(--proofr-primary) !important;
+    border-bottom-color: var(--proofr-primary) !important;
+}
+
+[data-testid="stDataFrame"],
+[data-testid="stDataEditor"] {
+    border: 1px solid var(--proofr-border);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+hr {
+    border-color: var(--proofr-border) !important;
+}
+
+
+/* 16. WIDGET LABELS, RADIO BUTTONS AND CHECKBOXES */
+
+[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] *,
+.stRadio label,
+.stCheckbox label,
+.stSelectbox label,
+.stTextInput label,
+.stTextArea label,
+.stNumberInput label {
+    color: var(--proofr-text) !important;
+}
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] * {
+    color: var(--proofr-muted) !important;
+}
+
+
+/* 17. ACCESSIBILITY AND FOCUS STATES */
+
+:focus-visible {
+    outline: 2px solid var(--proofr-primary) !important;
+    outline-offset: 3px !important;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+
+/* 18. RESPONSIVE LAYOUT */
+
+@media (max-width: 900px) {
+    [data-testid="stMain"] .block-container {
+        padding: 1.1rem 1rem 2.5rem;
+    }
+
+    .hero {
+        border-radius: 17px;
+        padding: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    [data-testid="stMain"] .block-container {
+        padding: .8rem .75rem 2rem;
+    }
+
+    .hero {
+        padding: 21px 18px;
+        margin-bottom: 19px;
+    }
+
+    .hero h1 {
+        font-size: 1.65rem;
+    }
+
+    .panel,
+    .founder-card {
+        padding: 14px;
+    }
+
+    div[data-testid="stMetric"] {
+        padding: 10px;
+    }
+}
+
+
+/* 19. REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
