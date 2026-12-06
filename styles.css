@@ -73,19 +73,39 @@
 [data-testid="stToolbar"] button,
 [data-testid="stSidebarCollapseButton"],
 [data-testid="stSidebarExpandButton"] {
-    color: var(--proofr-text) !important;
+    color: #172b3a !important;
     background: transparent !important;
     opacity: 1 !important;
+    visibility: visible !important;
 }
 
 [data-testid="stHeader"] button svg,
 [data-testid="stToolbar"] button svg,
 [data-testid="stSidebarCollapseButton"] svg,
 [data-testid="stSidebarExpandButton"] svg {
-    color: var(--proofr-text) !important;
-    stroke: currentColor !important;
-    fill: currentColor !important;
+    color: #172b3a !important;
     opacity: 1 !important;
+    visibility: visible !important;
+}
+
+[data-testid="stHeader"] button svg path,
+[data-testid="stHeader"] button svg line,
+[data-testid="stHeader"] button svg polyline,
+[data-testid="stHeader"] button svg circle,
+[data-testid="stHeader"] button svg rect,
+[data-testid="stToolbar"] button svg path,
+[data-testid="stToolbar"] button svg line,
+[data-testid="stToolbar"] button svg polyline,
+[data-testid="stToolbar"] button svg circle,
+[data-testid="stToolbar"] button svg rect,
+[data-testid="stSidebarCollapseButton"] svg path,
+[data-testid="stSidebarExpandButton"] svg path {
+    stroke: #172b3a !important;
+}
+
+[data-testid="stHeader"] button svg path:not([fill="none"]),
+[data-testid="stToolbar"] button svg path:not([fill="none"]) {
+    fill: #172b3a !important;
 }
 
 
@@ -136,6 +156,24 @@
 
 [data-testid="stSidebar"] > div:first-child {
     background: var(--proofr-surface) !important;
+}
+
+/* Streamlit sidebar controls and their icon artwork */
+[data-testid="stSidebar"] button,
+[data-testid="stSidebar"] button svg,
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarExpandButton"] {
+    color: #172b3a !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+[data-testid="stSidebar"] button svg path,
+[data-testid="stSidebar"] button svg line,
+[data-testid="stSidebar"] button svg polyline,
+[data-testid="stSidebar"] button svg circle,
+[data-testid="stSidebar"] button svg rect {
+    stroke: #172b3a !important;
 }
 
 [data-testid="stSidebarHeader"] *,
@@ -465,60 +503,56 @@ div[data-testid="stMetric"] [data-testid="stMetricDelta"] {
 
 /* 12. INPUTS, SELECT BOXES AND MULTISELECT */
 
-/* Text input, textarea, number input and select control surfaces */
+/* Force Streamlit/BaseWeb input wrappers and editable controls to stay light
+   regardless of the browser, OS, or Streamlit theme. */
+.stTextInput,
 .stTextInput [data-baseweb="base-input"],
 .stTextInput [data-baseweb="input"],
+.stTextInput [data-baseweb="base-input"] > div,
 .stTextArea [data-baseweb="textarea"],
 .stNumberInput [data-baseweb="input"],
 [data-baseweb="select"] > div {
-    background: #ffffff !important;
+    color-scheme: light !important;
+    background-color: #ffffff !important;
     border: 1px solid #dce2e8 !important;
     border-radius: 10px !important;
     box-shadow: none !important;
-    outline: none !important;
 }
 
-/* Remove the inner black edge from editable fields */
 .stTextInput input,
 .stTextArea textarea,
 .stNumberInput input,
-[data-baseweb="select"] input {
-    background: transparent !important;
-    color: #243448 !important;
-    -webkit-text-fill-color: #243448 !important;
+[data-baseweb="select"] input,
+input[type="search"] {
+    color-scheme: light !important;
+    background-color: #ffffff !important;
+    color: #172b3a !important;
+    -webkit-text-fill-color: #172b3a !important;
+    caret-color: #5277B9 !important;
     border: 0 !important;
     outline: none !important;
     box-shadow: none !important;
-    caret-color: #5277B9 !important;
+    opacity: 1 !important;
 }
 
-/* Prevent nested elements from drawing dark surfaces or borders */
-.stTextInput [data-baseweb="base-input"] *,
-.stTextArea [data-baseweb="textarea"] *,
-.stNumberInput [data-baseweb="input"] * {
-    background-color: transparent !important;
-    box-shadow: none !important;
-}
-
-/* Placeholders */
 .stTextInput input::placeholder,
 .stTextArea textarea::placeholder,
 .stNumberInput input::placeholder,
-[data-baseweb="select"] input::placeholder {
+[data-baseweb="select"] input::placeholder,
+input[type="search"]::placeholder {
     color: #718096 !important;
     -webkit-text-fill-color: #718096 !important;
     opacity: 1 !important;
 }
 
-/* Browser autofill */
 .stTextInput input:-webkit-autofill,
 .stTextArea textarea:-webkit-autofill,
 .stNumberInput input:-webkit-autofill {
-    -webkit-text-fill-color: #243448 !important;
+    -webkit-text-fill-color: #172b3a !important;
     -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+    caret-color: #5277B9 !important;
 }
 
-/* Multiselect selected tags */
 [data-baseweb="tag"] {
     background: #eaf1fa !important;
     color: #294d80 !important;
@@ -532,10 +566,17 @@ div[data-testid="stMetric"] [data-testid="stMetricDelta"] {
     -webkit-text-fill-color: #294d80 !important;
 }
 
-/* Multiselect tag remove icon */
 [data-baseweb="tag"] svg {
     fill: #5277B9 !important;
     color: #5277B9 !important;
+}
+
+.stTextInput [data-baseweb="base-input"]:focus-within,
+.stTextArea [data-baseweb="textarea"]:focus-within,
+.stNumberInput [data-baseweb="input"]:focus-within,
+[data-baseweb="select"] > div:focus-within {
+    border-color: #5277B9 !important;
+    box-shadow: 0 0 0 2px rgba(82, 119, 185, 0.16) !important;
 }
 
 

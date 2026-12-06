@@ -10,21 +10,29 @@ def normalise_terms(value: str) -> set[str]:
     }
 
 
+def find_matching_phrases(value: str, targets: list[str]) -> list[str]:
+    """Find target terms inside free-form profile text without partial-word hits."""
+    text = (value or "").casefold()
+    hits = []
+
+    for target in targets:
+        phrase = target.casefold().strip()
+        if not phrase:
+            continue
+        pattern = r"(?<![a-z0-9])" + re.escape(phrase) + r"(?![a-z0-9])"
+        if re.search(pattern, text):
+            hits.append(target)
+
+    return sorted(set(hits), key=str.casefold)
+
+
 def score_founder(profile: dict, startup: dict) -> tuple[int, list[str], str]:
-    skills = normalise_terms(profile.get("skills", ""))
-    interests = normalise_terms(profile.get("interests", ""))
-    experience = normalise_terms(profile.get("experience", ""))
-    education = normalise_terms(profile.get("education", ""))
+    target = startup.get("tech_stack", []) + startup.get("keywords", [])
 
-    target = {
-        item.lower()
-        for item in startup["tech_stack"] + startup["keywords"]
-    }
-
-    skill_hits = sorted(skills & target)
-    interest_hits = sorted(interests & target)
-    exp_hits = sorted(experience & target)
-    edu_hits = sorted(education & target)
+    skill_hits = find_matching_phrases(profile.get("skills", ""), target)
+    interest_hits = find_matching_phrases(profile.get("interests", ""), target)
+    exp_hits = find_matching_phrases(profile.get("experience", ""), target)
+    edu_hits = find_matching_phrases(profile.get("education", ""), target)
 
     score = min(45, len(skill_hits) * 15)
     score += min(30, len(interest_hits) * 15)

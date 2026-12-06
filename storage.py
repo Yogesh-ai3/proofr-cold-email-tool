@@ -1,4 +1,4 @@
-"""SQLite persistence with schema migration for outreach and sourced contacts."""
+"""SQLite persistence for outreach records and sourced founder contacts."""
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
@@ -147,8 +147,13 @@ def update_outreach(rows):
             conn.execute(
                 """
                 UPDATE outreach
-                SET status=?, notes=?
+                SET status=?, notes=?, updated_at=?
                 WHERE id=?
                 """,
-                (row["status"], row["notes"], int(row["id"])),
+                (
+                    row["status"],
+                    row["notes"],
+                    datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    int(row["id"]),
+                ),
             )

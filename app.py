@@ -57,7 +57,7 @@ DEFAULT_PROFILE = {
 }
 for key, value in {
     "profile": DEFAULT_PROFILE.copy(),
-    "selected_company": STARTUPS[0]["company"],
+    "selected_company": STARTUPS[0]["company"] if STARTUPS else "",
     "page": "Discover",
     "scan_results": {},
     "scan_company": "",
@@ -247,28 +247,39 @@ if st.session_state.page == "Background":
             key="cv_upload",
         )
         if uploaded:
-            cv_text = read_cv(uploaded)
-            if cv_text:
-                facts = extract_cv_facts(cv_text, KNOWN_SKILLS)
-                st.session_state.pending_cv_facts = facts
-                st.success(
-                    f"Extracted {len(cv_text):,} characters. "
-                    "These suggestions are rule-based; review before applying."
-                )
-                st.write("**Skills detected:**", facts["skills"] or "None")
-                st.text_area(
-                    "Education lines", facts["education"],
-                    height=90, disabled=True,
-                )
-                st.text_area(
-                    "Project / experience lines", facts["experience"],
-                    height=120, disabled=True,
-                )
-                st.button(
-                    "Apply detected facts",
-                    on_click=apply_cv_facts,
-                    key="apply_cv",
-                )
+                if st.button("Extract information from CV", key="extract_cv"):
+                    cv_text = read_cv(uploaded)
+
+                    if cv_text:
+                        st.session_state.pending_cv_facts = extract_cv_facts(
+                            cv_text, KNOWN_SKILLS
+                        )
+
+                facts = st.session_state.get("pending_cv_facts")
+
+                if facts:
+                    st.write("**Skills detected:**", facts["skills"] or "None")
+
+                    st.text_area(
+                        "Education lines",
+                        facts["education"],
+                        height=90,
+                        disabled=True,
+                    )
+
+                    st.text_area(
+                        "Project / experience lines",
+                        facts["experience"],
+                        height=120,
+                        disabled=True,
+                    )
+
+                    st.button(
+                        "Apply detected facts",
+                        on_click=apply_cv_facts,
+                        key="apply_cv",
+                    )
+              
 
     if st.session_state.get("profile_error"):
         st.warning(st.session_state.profile_error)
@@ -309,9 +320,10 @@ elif st.session_state.page == "Discover":
 
     search_col, sector_col, score_col = st.columns([1.6, 1, 1])
     search = search_col.text_input(
-        "Search companies or founders",
-        placeholder="Try Razorpay, Nithin, fintech...",
-    )
+    "Search companies or founders",
+    placeholder="Search companies, founders, sectors...",
+    label_visibility="collapsed",
+)
     sectors = ["All sectors"] + sorted({row["sector"] for row in ranked})
     sector = sector_col.selectbox("Sector", sectors)
     min_score = score_col.select_slider(
@@ -325,11 +337,16 @@ elif st.session_state.page == "Discover":
         if row["score"] >= min_score
         and (sector == "All sectors" or row["sector"] == sector)
         and (
-            not search
-            or search.lower() in (
-                row["company"] + row["founder"] + row["sector"]
-            ).lower()
-        )
+            not search.strip()
+            or search.strip().casefold() in " ".join(
+                    [
+                        row["company"],
+                        row["founder"],
+                        row["sector"],
+                        row["city"],
+                    ]
+            ).casefold()
+)
     ]
 
     st.caption(
@@ -443,9 +460,11 @@ elif st.session_state.page == "Founder profile":
             st.markdown("#### Product & engineering signals")
             st.write(" · ".join(item["tech_stack"]))
             st.markdown("#### Public links")
-            st.markdown(f"- [Company website ↗](https://{item['domain']})")
-            st.markdown(f"- [Company source ↗]({item['source']})")
-            st.markdown(f"- [Company LinkedIn ↗]({item['linkedin']})")
+            st.markdown(f"- [Company website ↗]({item['source']})")
+            st.markdown(f"- [Founder / company profile source ↗]({item['founder_source']})")
+
+            if item.get("linkedin"):
+                st.markdown(f"- [Company LinkedIn ↗]({item['linkedin']})")
 
         st.markdown("#### Contact status")
         if contact:
@@ -516,14 +535,14 @@ elif st.session_state.page == "Founder profile":
     with discovery_tab:
         st.markdown("#### Discover emails published on the company website")
         st.info(
-            "Scans up to 6 public HTML pages on the company's own domain, "
-            "checks robots.txt, and records the exact page where each address "
-            "appears. It does not scrape social networks or guess addresses."
+            "Scans up to 8 permitted public HTML pages on the company's "
+            "own website. Checks robots.txt, records the exact source page, "
+            "and does not guess email addresses."
         )
 
         website = st.text_input(
             "Company website",
-            value=f"https://{item['domain']}",
+            value=item["source"],
             key=f"scan_url_{selected}",
         )
 
@@ -532,12 +551,23 @@ elif st.session_state.page == "Founder profile":
             type="primary",
             key=f"scan_{selected}",
         ):
-            with st.spinner("Checking robots.txt and permitted public pages..."):
-                result = discover_public_emails(
-                    website, item["founder"], max_pages=6
-                )
-            st.session_state.scan_results = result
+            st.session_state.scan_results = {}
             st.session_state.scan_company = selected
+
+            if not valid_source_url(website):
+                st.error("Enter a valid company website URL.")
+
+            else:
+                with st.spinner(
+                    "Checking robots.txt and permitted public pages..."
+                ):
+                    result = discover_public_emails(
+                        website=website,
+                        founder_name=item["founder"],
+                        max_pages=8,
+                    )
+
+                st.session_state.scan_results = result
 
         result = (
             st.session_state.scan_results
@@ -548,9 +578,11 @@ elif st.session_state.page == "Founder profile":
         if result:
             if result.get("skipped"):
                 st.warning(result["skipped"])
+
             else:
                 st.success(
-                    f"Scanned {result.get('pages_scanned', 0)} permitted page(s). "
+                    f"Scanned {result.get('pages_scanned', 0)} HTML page(s). "
+                    f"Made {result.get('requests_made', 0)} page request(s). "
                     f"Found {len(result.get('candidates', []))} candidate address(es)."
                 )
 
@@ -561,48 +593,120 @@ elif st.session_state.page == "Founder profile":
                     )
 
                 candidates = result.get("candidates", [])
+
                 if candidates:
                     options = [
-                        f"{c['email']}  ·  {c['confidence_label']}"
+                        f"{c['email']} · {c['confidence_label']}"
                         for c in candidates
                     ]
+
                     selected_label = st.selectbox(
                         "Choose an address to save",
                         options,
                         key=f"candidate_{selected}",
                     )
+
                     chosen = candidates[options.index(selected_label)]
 
                     st.markdown(
                         f"**Evidence page:** "
                         f"[{chosen['source_url']}]({chosen['source_url']})"
                     )
+
+                    st.caption(
+                        f"Email domain: {email_domain(chosen['email'])}"
+                    )
+
                     st.caption(
                         f"Classification: {chosen['confidence_label']} · "
                         f"DNS: {chosen['mx_status']}"
                     )
+
+                    st.caption(chosen["mx_detail"])
+
                     st.warning(
-                        "A public address and MX record do not prove the named "
-                        "founder owns the mailbox. Review the source before saving."
+                        "A public address and an MX record do not prove "
+                        "that the named founder owns the mailbox. "
+                        "Review the source before saving."
                     )
 
                     if st.button(
                         "Save selected contact + evidence",
                         key=f"save_contact_{selected}",
                     ):
-                        save_founder_contact(
-                            item["founder"], item["company"],
-                            chosen["email"], chosen["source_url"],
-                            chosen["source_type"], chosen["mx_status"],
-                        )
-                        st.success("Contact and source evidence saved to the CRM.")
-                        st.rerun()
+                        if (
+                            valid_email_syntax(chosen["email"])
+                            and valid_source_url(chosen["source_url"])
+                        ):
+                            save_founder_contact(
+                                item["founder"],
+                                item["company"],
+                                chosen["email"],
+                                chosen["source_url"],
+                                chosen["source_type"],
+                                chosen["mx_status"],
+                            )
+
+                            st.success(
+                                "Contact and source evidence saved to the CRM."
+                            )
+                            st.rerun()
+
                 else:
                     st.info(
-                        "No eligible email addresses were found on the scanned pages. "
-                        "This is a valid result — do not infer an address."
+                        "No eligible email addresses were found on the "
+                        "scanned pages. Do not infer an address."
                     )
 
+    # Manual research is useful when the crawler finds no email.
+    with st.expander("Save an email I found manually"):
+        st.caption(
+            "Use this only for an address you personally found on a "
+            "public source page. Enter the exact page where it appears."
+        )
+
+        manual_email = st.text_input(
+            "Public email address",
+            key=f"manual_email_{selected}",
+            placeholder="founder@company.com",
+        )
+
+        manual_source = st.text_input(
+            "Public source page URL",
+            key=f"manual_source_{selected}",
+            placeholder="https://company.com/about",
+        )
+
+        if st.button(
+            "Validate and save manual contact",
+            key=f"manual_save_{selected}",
+        ):
+            if not valid_email_syntax(manual_email):
+                st.error("The email address has invalid syntax.")
+
+            elif not valid_source_url(manual_source):
+                st.error("Enter a valid public source URL.")
+
+            else:
+                mx_status, mx_detail = check_mx(manual_email)
+
+                save_founder_contact(
+                    founder=item["founder"],
+                    company=item["company"],
+                    email=manual_email.strip().lower(),
+                    source_url=manual_source.strip(),
+                    source_type="Manually reviewed public source",
+                    mx_status=mx_status,
+                )
+
+                st.success("Manually researched contact saved.")
+                st.caption(
+                    f"Email domain: {email_domain(manual_email)} · "
+                    f"MX: {mx_status}"
+                )
+                st.caption(mx_detail)
+                st.rerun()
+            
 # ------------------------------ Outreach CRM ------------------------------
 elif st.session_state.page == "Outreach CRM":
     st.markdown(
